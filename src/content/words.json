@@ -11,7 +11,7 @@
     "exampleEnglish": "The flat is small.",
     "level": "A1",
     "topic": "housing",
-    "checked": false
+    "checked": true,
   },
   {
     "id": "miete",
