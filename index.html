@@ -2,43 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <title>deutsch-daily: audio test</title>
-    <style>
-      body {
-        max-width: 32rem;
-        margin: 0 auto;
-        padding: 1rem;
-        background: #14161a;
-        color: #e4e6ea;
-        font: 1.125rem/1.5 ui-monospace, Menlo, Consolas, monospace;
-      }
-      h1 { font-size: 1.25rem; }
-      button {
-        display: block;
-        width: 100%;
-        margin: 0.75rem 0;
-        padding: 0.875rem 1rem;
-        border: 1px solid #5b6270;
-        border-radius: 0.375rem;
-        background: #20242b;
-        color: inherit;
-        font: inherit;
-        text-align: left;
-      }
-      button:active { background: #323845; }
-      label { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; }
-      input { width: 1.5rem; height: 1.5rem; }
-    </style>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="description" content="Daily German practice" />
+    <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <title>deutsch-daily</title>
   </head>
   <body>
-    <h1>deutsch-daily: audio test</h1>
-    <p id="status" role="status">Looking for a German voice...</p>
-    <div id="controls" hidden>
-      <label><input type="checkbox" role="switch" id="slow" /> Slow</label>
-      <div id="words" lang="de"></div>
-    </div>
-    <script type="module" src="/src/audio-test.ts"></script>
+    <main id="terminal"><p>Starting...</p></main>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

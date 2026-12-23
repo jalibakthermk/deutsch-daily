@@ -72,7 +72,7 @@ Each has a test in the task named.
   - `startSession(words, log, now, canListen = true): Session`
   - `nextExercise(session, words, log, now, last?: CardId): Exercise | null`; `null` means finished
 
-- [ ] **Step 1: Write the failing tests** in `src/session/session.test.ts`
+- [x] **Step 1: Write the failing tests** in `src/session/session.test.ts`
 
 ```ts
 import { expect, test } from 'vitest'
@@ -132,13 +132,13 @@ test('without a German voice there are no listening cards', () => {
 })
 ```
 
-- [ ] **Step 2: Run them:** `npm test`. Expected: FAIL, `./session` cannot be found.
+- [x] **Step 2: Run them:** `npm test`. Expected: FAIL, `./session` cannot be found.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 A session fixes which cards take part: the planned reviews plus the Meaning cards of the planned new words. `nextExercise` recalculates from the log on every call and keeps only those cards. `left` counts the cards not yet finished for today, including new words not yet shown.
 
-- [ ] **Step 4: Run the tests and commit**
+- [x] **Step 4: Run the tests and commit**
 
 `npm test`. Expected: all pass, including the unchanged `plan-day` tests.
 
@@ -157,9 +157,9 @@ git add -A && git commit -m "Choose the next exercise in a session"
 **Interfaces:**
 - Produces: `interface ReviewStore { all(): Promise<Review[]>; add(review: Review): Promise<void> }` and `openReviewStore(name = 'deutsch-daily'): Promise<ReviewStore>`.
 
-- [ ] **Step 1: Install** `npm install -D fake-indexeddb`
+- [x] **Step 1: Install** `npm install -D fake-indexeddb`
 
-- [ ] **Step 2: Write the failing tests** in `src/store/review-store.test.ts`
+- [x] **Step 2: Write the failing tests** in `src/store/review-store.test.ts`
 
 ```ts
 import 'fake-indexeddb/auto'
@@ -181,13 +181,13 @@ test('an existing review is never overwritten', async () => {
 })
 ```
 
-- [ ] **Step 3: Run them:** `npm test`. Expected: FAIL, `./review-store` cannot be found.
+- [x] **Step 3: Run them:** `npm test`. Expected: FAIL, `./review-store` cannot be found.
 
-- [ ] **Step 4: Implement `src/store/review-store.ts`**
+- [x] **Step 4: Implement `src/store/review-store.ts`**
 
 Database version 1 with one object store, `reviews`, and key path `id`. Use IndexedDB's `add`, not `put`, so nothing is overwritten. `add` resolves on the transaction's `complete` event and rejects on its `abort` event with `transaction.error`; at the `error` event that value is still empty.
 
-- [ ] **Step 5: Run the tests and commit**
+- [x] **Step 5: Run the tests and commit**
 
 ```bash
 git add -A && git commit -m "Save reviews on the device"
@@ -248,7 +248,7 @@ Commands, in this order:
 | `/stop` | End the session; answers are kept |
 | `/help` | List all commands |
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `src/app/commands.test.ts`:
 
@@ -418,9 +418,9 @@ test('inputs sent quickly are handled one after another', async () => {
 })
 ```
 
-- [ ] **Step 2: Run them:** `npm test`. Expected: FAIL, `./commands` and `./app` cannot be found.
+- [x] **Step 2: Run them:** `npm test`. Expected: FAIL, `./commands` and `./app` cannot be found.
 
-- [ ] **Step 3: Implement both files**
+- [x] **Step 3: Implement both files**
 
 - `submit` puts each input in a queue and handles one at a time.
 - Every non-blank input is printed first as an `echo` line.
@@ -428,7 +428,7 @@ test('inputs sent quickly are handled one after another', async () => {
 - Texts the tests do not fix: `Marked as hard.`, `Marked as easy.`, `There is no correct answer to change.`, `Type /start to begin.`, `Type 1, 2 or 3.`, `Stopped. Your answers are saved.`, `No session is running.`, `Nothing to play yet.`, `Unknown command: <text>. Type /help.`, `The article is <article>.`
 - If reviews remain after a session, the last line is `<n> reviews still waiting. Type /start to go on.`
 
-- [ ] **Step 4: Run the tests and commit**
+- [x] **Step 4: Run the tests and commit**
 
 ```bash
 git add -A && git commit -m "Add commands and session flow"
@@ -448,9 +448,9 @@ git add -A && git commit -m "Add commands and session flow"
 - Consumes: `App`, `Action`, `Line`, `matchCommands`; `loadVoices`, `pickGermanVoice`, `speak`; `releasedWords`.
 - Produces: `mountTerminal(root: HTMLElement, speak: ((text: string) => void) | null): Terminal`, where `interface Terminal { print(line: Line): void; connect(app: App): void }`.
 
-- [ ] **Step 1: Install** `npm install -D jsdom`
+- [x] **Step 1: Install** `npm install -D jsdom`
 
-- [ ] **Step 2: Write the failing tests** in `src/ui/terminal.test.ts`
+- [x] **Step 2: Write the failing tests** in `src/ui/terminal.test.ts`
 
 ```ts
 // @vitest-environment jsdom
@@ -546,9 +546,9 @@ test('lines with audio have a play button', () => {
 })
 ```
 
-- [ ] **Step 3: Run them:** `npm test`. Expected: FAIL, `./terminal` cannot be found.
+- [x] **Step 3: Run them:** `npm test`. Expected: FAIL, `./terminal` cannot be found.
 
-- [ ] **Step 4: Implement `src/ui/terminal.ts` and `src/style.css`**
+- [x] **Step 4: Implement `src/ui/terminal.ts` and `src/style.css`**
 
 - Layout from top to bottom: scrollback, command list, action buttons, umlaut buttons, input line. The scrollback has `role="log"` and `aria-live="polite"`.
 - Ignore taps on action buttons within 300 ms of the buttons changing.
@@ -557,15 +557,15 @@ test('lines with audio have a play button', () => {
 - On iPhone the keyboard covers the page instead of resizing it. Set the height of the main area from `visualViewport.height` and update it on the `resize` event.
 - Focus the input at the start on a laptop (`matchMedia('(pointer: fine)')`), not on a phone.
 
-- [ ] **Step 5: Implement `src/main.ts` and replace `index.html`**
+- [x] **Step 5: Implement `src/main.ts` and replace `index.html`**
 
 Find the voice, open the store, call `navigator.storage.persist()` where it exists, create the app with released words and `crypto.randomUUID()`, and connect it. On the first submit, call `speechSynthesis.speak` with an empty text directly in the event handler, because iPhones allow speech only after a tap or key press. If the store cannot be opened, print the error line `Progress cannot be saved in this browser, so practice is off.`
 
-- [ ] **Step 6: Check**
+- [x] **Step 6: Check**
 
 Run `npm test && npm run build`. Then run `npm run dev`, set the browser to 390 x 760, and confirm: a session works; the newest question stays fully visible; nothing scrolls sideways; dark and light are both readable; on a laptop everything works by keyboard; a reload keeps the progress.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "Add terminal interface"
@@ -579,7 +579,7 @@ git add -A && git commit -m "Add terminal interface"
 - Create: `public/icon.svg` and the PNG icons made from it
 - Modify: `vite.config.ts`, `index.html`
 
-- [ ] **Step 1: Make the icons**
+- [x] **Step 1: Make the icons**
 
 Draw a simple square `public/icon.svg`: a prompt sign `>_` in one colour on a dark background, not resembling another product's logo. Keep it inside the middle 80%. Then run once, without adding it to the project:
 
@@ -587,17 +587,17 @@ Draw a simple square `public/icon.svg`: a prompt sign `>_` in one colour on a da
 npx @vite-pwa/assets-generator@2 --preset minimal-2023 public/icon.svg
 ```
 
-- [ ] **Step 2: Set up `vite-plugin-pwa`**
+- [x] **Step 2: Set up `vite-plugin-pwa`**
 
 `npm install -D vite-plugin-pwa`. Options: `registerType: 'prompt'` with no prompt code, so that an update waits until the app is closed; `injectRegister: 'script-defer'`; `includeAssets` with the favicon and Apple icon. Manifest: `id` `/deutsch-daily/`, `name` and `short_name` `deutsch-daily`, `display` `standalone`, colours matching the dark theme, and the 192, 512 and maskable 512 icons. Link the Apple icon in `index.html`.
 
 On 2026-12-23, `npm audit` reported moderate warnings in this plugin's build tools. They are not part of the published app. Do not run `npm audit fix --force`, which installs an old plugin version.
 
-- [ ] **Step 3: Check offline use**
+- [x] **Step 3: Check offline use**
 
 Run `npm run build && npx vite preview` and open the page. Answer one question, switch the browser's network to offline, and reload. Expected: the app opens and the answer is still counted.
 
-- [ ] **Step 4: Run everything and commit**
+- [x] **Step 4: Run everything and commit**
 
 `npm test && npm run build`. Expected: 80 tests pass and the build succeeds.
 
