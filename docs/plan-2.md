@@ -157,9 +157,9 @@ git add -A && git commit -m "Choose the next exercise in a session"
 **Interfaces:**
 - Produces: `interface ReviewStore { all(): Promise<Review[]>; add(review: Review): Promise<void> }` and `openReviewStore(name = 'deutsch-daily'): Promise<ReviewStore>`.
 
-- [ ] **Step 1: Install** `npm install -D fake-indexeddb`
+- [x] **Step 1: Install** `npm install -D fake-indexeddb`
 
-- [ ] **Step 2: Write the failing tests** in `src/store/review-store.test.ts`
+- [x] **Step 2: Write the failing tests** in `src/store/review-store.test.ts`
 
 ```ts
 import 'fake-indexeddb/auto'
@@ -181,13 +181,13 @@ test('an existing review is never overwritten', async () => {
 })
 ```
 
-- [ ] **Step 3: Run them:** `npm test`. Expected: FAIL, `./review-store` cannot be found.
+- [x] **Step 3: Run them:** `npm test`. Expected: FAIL, `./review-store` cannot be found.
 
-- [ ] **Step 4: Implement `src/store/review-store.ts`**
+- [x] **Step 4: Implement `src/store/review-store.ts`**
 
 Database version 1 with one object store, `reviews`, and key path `id`. Use IndexedDB's `add`, not `put`, so nothing is overwritten. `add` resolves on the transaction's `complete` event and rejects on its `abort` event with `transaction.error`; at the `error` event that value is still empty.
 
-- [ ] **Step 5: Run the tests and commit**
+- [x] **Step 5: Run the tests and commit**
 
 ```bash
 git add -A && git commit -m "Save reviews on the device"
