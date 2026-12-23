@@ -72,7 +72,7 @@ Each has a test in the task named.
   - `startSession(words, log, now, canListen = true): Session`
   - `nextExercise(session, words, log, now, last?: CardId): Exercise | null`; `null` means finished
 
-- [ ] **Step 1: Write the failing tests** in `src/session/session.test.ts`
+- [x] **Step 1: Write the failing tests** in `src/session/session.test.ts`
 
 ```ts
 import { expect, test } from 'vitest'
@@ -132,13 +132,13 @@ test('without a German voice there are no listening cards', () => {
 })
 ```
 
-- [ ] **Step 2: Run them:** `npm test`. Expected: FAIL, `./session` cannot be found.
+- [x] **Step 2: Run them:** `npm test`. Expected: FAIL, `./session` cannot be found.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 A session fixes which cards take part: the planned reviews plus the Meaning cards of the planned new words. `nextExercise` recalculates from the log on every call and keeps only those cards. `left` counts the cards not yet finished for today, including new words not yet shown.
 
-- [ ] **Step 4: Run the tests and commit**
+- [x] **Step 4: Run the tests and commit**
 
 `npm test`. Expected: all pass, including the unchanged `plan-day` tests.
 
