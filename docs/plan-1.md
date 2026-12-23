@@ -457,7 +457,7 @@ git add -A && git commit -m "Calculate schedules from the review log"
   - `interface DayPlan { reviews: CardId[]; waiting: number; newWords: string[] }`
   - `planDay(words: readonly Word[], reviews: readonly Review[], now: Date, newPerDay = 8): DayPlan`; the caller passes only released words.
 
-- [ ] **Step 1: Write the failing tests** in `src/scheduler/plan-day.test.ts`
+- [x] **Step 1: Write the failing tests** in `src/scheduler/plan-day.test.ts`
 
 ```ts
 import { afterEach, beforeEach, expect, test } from 'vitest'
@@ -517,13 +517,13 @@ test('reviews of a word no longer in the word list are ignored', () => {
 })
 ```
 
-- [ ] **Step 2: Run them:** `npm test`. Expected: FAIL, `./day` cannot be found.
+- [x] **Step 2: Run them:** `npm test`. Expected: FAIL, `./day` cannot be found.
 
-- [ ] **Step 3: Implement both files**
+- [x] **Step 3: Implement both files**
 
 Move between days with `setDate`, not by adding 24 hours, so that clock changes in Germany work. Reviews are ordered most overdue first, then by card id. New words keep the order of the word list.
 
-- [ ] **Step 4: Run everything and commit**
+- [x] **Step 4: Run everything and commit**
 
 `npm test && npm run build`. Expected: 43 tests pass and the build succeeds.
 
@@ -531,6 +531,6 @@ Move between days with `setDate`, not by adding 24 hours, so that clock changes 
 git add -A && git commit -m "Plan each day's reviews and new words"
 ```
 
-- [ ] **Step 5: STOP. Report to Jalib**
+- [x] **Step 5: STOP. Report to Jalib**
 
 Say what works, how many words are still unchecked, and what he decided about the voice. The next plan covers the terminal interface.
