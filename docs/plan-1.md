@@ -158,7 +158,7 @@ If the voice is poor, stop and revise the audio part of `docs/design.md`. Tasks 
 **Interfaces:**
 - Produces: all types in `src/types.ts`; `word(over?: Partial<Word>): Word` and `review(over?: Partial<Review>): Review` for tests; `validateWords(raw: unknown): string[]` (empty means valid); `releasedWords(words: readonly Word[]): Word[]`.
 
-- [ ] **Step 1: Create `src/types.ts`**
+- [x] **Step 1: Create `src/types.ts`**
 
 ```ts
 export type Article = 'der' | 'die' | 'das'
@@ -190,7 +190,7 @@ export interface Review {
 }
 ```
 
-- [ ] **Step 2: Create `src/test-helpers.ts`**
+- [x] **Step 2: Create `src/test-helpers.ts`**
 
 ```ts
 import type { Review, Word } from './types'
@@ -208,7 +208,7 @@ export const review = (over: Partial<Review> = {}): Review => ({
 })
 ```
 
-- [ ] **Step 3: Write the failing tests**
+- [x] **Step 3: Write the failing tests**
 
 `src/content/validate.test.ts`:
 
@@ -254,13 +254,13 @@ test('words.json has 30 valid words, 20 of them nouns', () => {
 })
 ```
 
-- [ ] **Step 4: Run them:** `npm test`. Expected: FAIL, `./validate` cannot be found.
+- [x] **Step 4: Run them:** `npm test`. Expected: FAIL, `./validate` cannot be found.
 
-- [ ] **Step 5: Implement `src/content/validate.ts`**
+- [x] **Step 5: Implement `src/content/validate.ts`**
 
 Each message is `<id>: <problem>`. Allowed topics: `daily-life`, `work`, `housing`, `offices`, `health`, `travel`, `small-talk`. Report every problem, not only the first. It must not crash on input that is not a list.
 
-- [ ] **Step 6: Create `src/content/words.json` from this table**
+- [x] **Step 6: Create `src/content/words.json` from this table**
 
 Every entry gets `"checked": false`. `accepted` is `[]`, except `wie-gehts`, which has `["Wie geht es dir?"]`. A `-` means: leave out the field, except for the plural of `wetter`, which is `null`.
 
@@ -297,7 +297,7 @@ Every entry gets `"checked": false`. `accepted` is `[]`, except `wie-gehts`, whi
 | krank | adjective | - | krank | - | ill, sick | Ich bin krank. | I am ill. | A1 | health |
 | wie-gehts | phrase | - | Wie geht's? | - | How are you? (informal) | Hallo Anna, wie geht's? | Hello Anna, how are you? | A1 | small-talk |
 
-- [ ] **Step 7: Run the tests and commit**
+- [x] **Step 7: Run the tests and commit**
 
 `npm test`. Expected: all pass.
 
@@ -305,7 +305,7 @@ Every entry gets `"checked": false`. `accepted` is `[]`, except `wie-gehts`, whi
 git add -A && git commit -m "Add word format and first 30 words"
 ```
 
-- [ ] **Step 8: Hand the words to Jalib**
+- [x] **Step 8: Hand the words to Jalib**
 
 Ask him to check article, plural and meaning for each word in Duden or DWDS and set `"checked": true`. Do not set it for him. Continue with Task 3 meanwhile.
 
