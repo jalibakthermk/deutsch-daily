@@ -9,7 +9,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt', // without prompt code: an update waits until the app is closed
       injectRegister: 'script-defer',
-      includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon-180x180.png'],
+      includeAssets: ['favicon.ico', 'favicon.svg', 'apple-touch-icon-180x180.png'],
       manifest: {
         id: base,
         name: 'deutsch-daily',
