@@ -579,7 +579,7 @@ git add -A && git commit -m "Add terminal interface"
 - Create: `public/icon.svg` and the PNG icons made from it
 - Modify: `vite.config.ts`, `index.html`
 
-- [ ] **Step 1: Make the icons**
+- [x] **Step 1: Make the icons**
 
 Draw a simple square `public/icon.svg`: a prompt sign `>_` in one colour on a dark background, not resembling another product's logo. Keep it inside the middle 80%. Then run once, without adding it to the project:
 
@@ -587,17 +587,17 @@ Draw a simple square `public/icon.svg`: a prompt sign `>_` in one colour on a da
 npx @vite-pwa/assets-generator@2 --preset minimal-2023 public/icon.svg
 ```
 
-- [ ] **Step 2: Set up `vite-plugin-pwa`**
+- [x] **Step 2: Set up `vite-plugin-pwa`**
 
 `npm install -D vite-plugin-pwa`. Options: `registerType: 'prompt'` with no prompt code, so that an update waits until the app is closed; `injectRegister: 'script-defer'`; `includeAssets` with the favicon and Apple icon. Manifest: `id` `/deutsch-daily/`, `name` and `short_name` `deutsch-daily`, `display` `standalone`, colours matching the dark theme, and the 192, 512 and maskable 512 icons. Link the Apple icon in `index.html`.
 
 On 2026-12-23, `npm audit` reported moderate warnings in this plugin's build tools. They are not part of the published app. Do not run `npm audit fix --force`, which installs an old plugin version.
 
-- [ ] **Step 3: Check offline use**
+- [x] **Step 3: Check offline use**
 
 Run `npm run build && npx vite preview` and open the page. Answer one question, switch the browser's network to offline, and reload. Expected: the app opens and the answer is still counted.
 
-- [ ] **Step 4: Run everything and commit**
+- [x] **Step 4: Run everything and commit**
 
 `npm test && npm run build`. Expected: 80 tests pass and the build succeeds.
 
