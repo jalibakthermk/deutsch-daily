@@ -395,7 +395,7 @@ git add -A && git commit -m "Add answer grading"
 - Consumes: `CardId`, `Review` from `src/types.ts`; `review` from `src/test-helpers.ts`.
 - Produces: `interface CardState { due: Date; firstSeen: Date; firstCorrect: Date | null }` and `replay(reviews: readonly Review[]): Map<CardId, CardState>`.
 
-- [ ] **Step 1: Write the failing tests** in `src/scheduler/replay.test.ts`
+- [x] **Step 1: Write the failing tests** in `src/scheduler/replay.test.ts`
 
 ```ts
 import { expect, test } from 'vitest'
@@ -428,13 +428,13 @@ test('a correction replaces the original grade', () => {
 })
 ```
 
-- [ ] **Step 2: Run them:** `npm test`. Expected: FAIL, `./replay` cannot be found.
+- [x] **Step 2: Run them:** `npm test`. Expected: FAIL, `./replay` cannot be found.
 
-- [ ] **Step 3: Implement `src/scheduler/replay.ts`**
+- [x] **Step 3: Implement `src/scheduler/replay.ts`**
 
 In this order: remove duplicate ids, drop practice entries and entries that another entry replaces, sort by time and then id, and feed each to `fsrs().next(card, time, Rating[grade])`. Sorting is essential, because `ts-fsrs` throws an error when a review is earlier than the one before it. Any grade except `Again` counts as correct.
 
-- [ ] **Step 4: Run the tests and commit**
+- [x] **Step 4: Run the tests and commit**
 
 `npm test`. Expected: all pass.
 
