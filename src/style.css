@@ -108,3 +108,19 @@ input {
 
 :focus-visible:not(input) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .log:focus-visible { outline-offset: -2px; }
+
+/*
+ * With the phone keyboard open there is little height left. Without this, a result, a new word and
+ * the next question do not fit together, and the result scrolls out of sight at once.
+ * A container query, because the iPhone keyboard does not change the height media queries see.
+ */
+#terminal { container-type: size; }
+@container (max-height: 560px) {
+  .log { padding-block: 0.125rem; line-height: 1.25; }
+  .row { margin-bottom: 0.25rem; }
+  .row.echo { margin-bottom: 0; }
+  .bar { gap: 0.3125rem; padding-top: 0.3125rem; }
+  .bar button { padding: 0 0.3125rem; } /* five commands fit in one row on a 360 px phone */
+  .line { margin-top: 0.3125rem; }
+  input { min-height: 44px; }
+}
