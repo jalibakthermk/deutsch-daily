@@ -1,7 +1,7 @@
 # German Trainer: Version 1 Design
 
 Date: 2026-12-23
-Status: draft for Jalib's approval
+Status: approved by Jalib on 2026-12-23
 Working name and repo: `deutsch-daily` (easy to change)
 
 ## 1. Why
@@ -105,7 +105,7 @@ Each word has separate cards, because knowing a meaning is different from knowin
 Rules:
 
 - A new word is first shown in full: article, plural, meaning, example and audio.
-- Its Meaning card comes next. Article and Listening cards unlock after the first correct Meaning answer.
+- Its Meaning card comes next. Article and Listening cards unlock on the next learning day after the first correct Meaning answer.
 - Correct is graded `Good`; wrong is graded `Again`. After a correct answer, he may change the grade to `Hard` or `Easy`.
 - Ignore extra spaces and a final full stop. Accept `ae`, `oe`, `ue` and `ss` for `ä`, `ö`, `ü` and `ß`, then show the standard spelling.
 - A noun typed in lower case counts as correct, with a reminder about the capital letter.
@@ -130,7 +130,7 @@ Rules:
 ## 8. Technical design
 
 - **Interface:** ordinary HTML styled as a terminal. Do not use a terminal emulator such as xterm.js, because phone keyboards, buttons and screen readers work better with HTML.
-- **Stack:** TypeScript, Vite, a service worker for offline use, and Vitest for tests. No UI framework unless the code clearly needs one.
+- **Stack:** TypeScript, Vite, a service worker for offline use, and Vitest for tests. Node 24 or newer for development. No UI framework unless the code clearly needs one.
 - **Scheduling:** FSRS through the `ts-fsrs` package, with default settings.
 - **Storage:** IndexedDB, with a database name unique to this app.
 - **Audio:** the browser's Speech Synthesis feature with a `de-DE` voice. If there is no German voice, say so and skip Listening cards.
@@ -185,6 +185,8 @@ The log is append-only and is the single source of truth. Card schedules are cal
   "practice": false
 }
 ```
+
+To change a grade with `/hard` or `/easy`, add a new entry with the same card and time, plus `"replaces"` set to the original entry's ID. Nothing in the log is ever edited.
 
 ### Sync
 

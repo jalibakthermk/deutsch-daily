@@ -66,7 +66,7 @@ Each has a test in the task named.
   - `loadVoices(synth: SpeechSynthesis, timeoutMs = 2000): Promise<SpeechSynthesisVoice[]>`
   - `speak(text: string, voice: SpeechSynthesisVoice, rate = 1): void`
 
-- [ ] **Step 1: Set up the project**
+- [x] **Step 1: Set up the project**
 
 Run `node -v` and confirm it is 24 or newer. Then:
 
@@ -78,7 +78,7 @@ npm install -D vite vitest typescript @types/node
 
 Set `"type": "module"`, `"private": true`, `"engines": { "node": ">=24" }` and these scripts: `dev` = `vite`, `test` = `vitest run`, `build` = `tsc --noEmit && vite build`. In `tsconfig.json` turn on `strict`, `noUncheckedIndexedAccess`, `resolveJsonModule` and `skipLibCheck` (without it, the type files of `ts-fsrs` 6 fail to compile), with `moduleResolution: "bundler"`, `target: "es2022"`, `module: "esnext"`, the `dom` library, and `types: ["node", "vite/client"]`. In `vite.config.ts` set `base` to `/<repo name>/` (`/deutsch-daily/` unless the repo is named differently). Ignore `node_modules` and `dist`.
 
-- [ ] **Step 2: Write the failing tests** in `src/audio/speak.test.ts`
+- [x] **Step 2: Write the failing tests** in `src/audio/speak.test.ts`
 
 ```ts
 import { afterEach, expect, test, vi } from 'vitest'
@@ -114,23 +114,23 @@ test('gives up after 2 seconds with an empty list', async () => {
 })
 ```
 
-- [ ] **Step 3: Run them:** `npm test`. Expected: FAIL, `./speak` cannot be found.
+- [x] **Step 3: Run them:** `npm test`. Expected: FAIL, `./speak` cannot be found.
 
-- [ ] **Step 4: Implement `src/audio/speak.ts`**
+- [x] **Step 4: Implement `src/audio/speak.ts`**
 
 `loadVoices` checks `getVoices()` every 100 ms instead of relying on the `voiceschanged` event, which some browsers do not send. `speak` cancels anything still playing, then sets `lang` to `de-DE`, the voice and the rate.
 
-- [ ] **Step 5: Run them again:** `npm test`. Expected: 5 passed.
+- [x] **Step 5: Run them again:** `npm test`. Expected: 5 passed.
 
-- [ ] **Step 6: Build the page** in `index.html` and `src/audio-test.ts`
+- [x] **Step 6: Build the page** in `index.html` and `src/audio-test.ts`
 
 Dark background, monospace, at least 16 px. Show the name and language of the chosen voice, a "Slow" switch (rate 0.7), and one button for each of: `die Wohnung`, `das Brötchen`, `die Straße`, `zwölf`, `das Gespräch`. Speak only on a tap, because phones block sound that starts by itself. With no German voice, show: `No German voice found. Add German in your phone's text-to-speech settings, then reload.`
 
-- [ ] **Step 7: Add the deployment workflow**
+- [x] **Step 7: Add the deployment workflow**
 
 On push to `main`: `actions/checkout@v7`, `actions/setup-node@v7` with Node 24, `npm ci`, `npm test`, `npm run build`, `actions/upload-pages-artifact@v5` with `dist`, then a second job with `actions/deploy-pages@v5`. Permissions: `contents: read`, `pages: write`, `id-token: write`.
 
-- [ ] **Step 8: Check and commit**
+- [x] **Step 8: Check and commit**
 
 Run `npm test && npm run build`. Expected: tests pass and `dist/index.html` exists.
 
@@ -138,7 +138,7 @@ Run `npm test && npm run build`. Expected: tests pass and `dist/index.html` exis
 git add -A && git commit -m "Add audio test page and deployment"
 ```
 
-- [ ] **Step 9: STOP. Jalib tests the voice**
+- [x] **Step 9: STOP. Jalib tests the voice**
 
 Ask Jalib to set the repo's Settings > Pages > Source to "GitHub Actions", and to approve the push. After it deploys, he opens the page on his phone and answers:
 
@@ -158,7 +158,7 @@ If the voice is poor, stop and revise the audio part of `docs/design.md`. Tasks 
 **Interfaces:**
 - Produces: all types in `src/types.ts`; `word(over?: Partial<Word>): Word` and `review(over?: Partial<Review>): Review` for tests; `validateWords(raw: unknown): string[]` (empty means valid); `releasedWords(words: readonly Word[]): Word[]`.
 
-- [ ] **Step 1: Create `src/types.ts`**
+- [x] **Step 1: Create `src/types.ts`**
 
 ```ts
 export type Article = 'der' | 'die' | 'das'
@@ -190,7 +190,7 @@ export interface Review {
 }
 ```
 
-- [ ] **Step 2: Create `src/test-helpers.ts`**
+- [x] **Step 2: Create `src/test-helpers.ts`**
 
 ```ts
 import type { Review, Word } from './types'
@@ -208,7 +208,7 @@ export const review = (over: Partial<Review> = {}): Review => ({
 })
 ```
 
-- [ ] **Step 3: Write the failing tests**
+- [x] **Step 3: Write the failing tests**
 
 `src/content/validate.test.ts`:
 
@@ -254,13 +254,13 @@ test('words.json has 30 valid words, 20 of them nouns', () => {
 })
 ```
 
-- [ ] **Step 4: Run them:** `npm test`. Expected: FAIL, `./validate` cannot be found.
+- [x] **Step 4: Run them:** `npm test`. Expected: FAIL, `./validate` cannot be found.
 
-- [ ] **Step 5: Implement `src/content/validate.ts`**
+- [x] **Step 5: Implement `src/content/validate.ts`**
 
 Each message is `<id>: <problem>`. Allowed topics: `daily-life`, `work`, `housing`, `offices`, `health`, `travel`, `small-talk`. Report every problem, not only the first. It must not crash on input that is not a list.
 
-- [ ] **Step 6: Create `src/content/words.json` from this table**
+- [x] **Step 6: Create `src/content/words.json` from this table**
 
 Every entry gets `"checked": false`. `accepted` is `[]`, except `wie-gehts`, which has `["Wie geht es dir?"]`. A `-` means: leave out the field, except for the plural of `wetter`, which is `null`.
 
@@ -297,7 +297,7 @@ Every entry gets `"checked": false`. `accepted` is `[]`, except `wie-gehts`, whi
 | krank | adjective | - | krank | - | ill, sick | Ich bin krank. | I am ill. | A1 | health |
 | wie-gehts | phrase | - | Wie geht's? | - | How are you? (informal) | Hallo Anna, wie geht's? | Hello Anna, how are you? | A1 | small-talk |
 
-- [ ] **Step 7: Run the tests and commit**
+- [x] **Step 7: Run the tests and commit**
 
 `npm test`. Expected: all pass.
 
@@ -305,7 +305,7 @@ Every entry gets `"checked": false`. `accepted` is `[]`, except `wie-gehts`, whi
 git add -A && git commit -m "Add word format and first 30 words"
 ```
 
-- [ ] **Step 8: Hand the words to Jalib**
+- [x] **Step 8: Hand the words to Jalib**
 
 Ask him to check article, plural and meaning for each word in Duden or DWDS and set `"checked": true`. Do not set it for him. Continue with Task 3 meanwhile.
 
@@ -324,7 +324,7 @@ Ask him to check article, plural and meaning for each word in Duden or DWDS and 
   - `interface TypedResult { correct: boolean; article: 'ok' | 'missing' | 'wrong' | 'n/a'; capitalReminder: boolean }`; `n/a` is for words that are not nouns.
   - `parseArticle(input: string): Article | null`; `null` means not an answer.
 
-- [ ] **Step 1: Write the failing tests** in `src/grading/grade.test.ts`
+- [x] **Step 1: Write the failing tests** in `src/grading/grade.test.ts`
 
 ```ts
 import { expect, test } from 'vitest'
@@ -369,13 +369,13 @@ test('article input: number, word, or not an answer', () => {
 })
 ```
 
-- [ ] **Step 2: Run them:** `npm test`. Expected: FAIL, `./grade` cannot be found.
+- [x] **Step 2: Run them:** `npm test`. Expected: FAIL, `./grade` cannot be found.
 
-- [ ] **Step 3: Implement `src/grading/grade.ts`**
+- [x] **Step 3: Implement `src/grading/grade.ts`**
 
 Clean both sides first: Unicode NFC, straight apostrophes, single spaces, no final punctuation. Then compare in lower case with `ä ö ü ß` turned into `ae oe ue ss` on both sides. Remove a leading article only for nouns.
 
-- [ ] **Step 4: Run the tests and commit**
+- [x] **Step 4: Run the tests and commit**
 
 `npm test`. Expected: all pass.
 
@@ -395,7 +395,7 @@ git add -A && git commit -m "Add answer grading"
 - Consumes: `CardId`, `Review` from `src/types.ts`; `review` from `src/test-helpers.ts`.
 - Produces: `interface CardState { due: Date; firstSeen: Date; firstCorrect: Date | null }` and `replay(reviews: readonly Review[]): Map<CardId, CardState>`.
 
-- [ ] **Step 1: Write the failing tests** in `src/scheduler/replay.test.ts`
+- [x] **Step 1: Write the failing tests** in `src/scheduler/replay.test.ts`
 
 ```ts
 import { expect, test } from 'vitest'
@@ -428,13 +428,13 @@ test('a correction replaces the original grade', () => {
 })
 ```
 
-- [ ] **Step 2: Run them:** `npm test`. Expected: FAIL, `./replay` cannot be found.
+- [x] **Step 2: Run them:** `npm test`. Expected: FAIL, `./replay` cannot be found.
 
-- [ ] **Step 3: Implement `src/scheduler/replay.ts`**
+- [x] **Step 3: Implement `src/scheduler/replay.ts`**
 
 In this order: remove duplicate ids, drop practice entries and entries that another entry replaces, sort by time and then id, and feed each to `fsrs().next(card, time, Rating[grade])`. Sorting is essential, because `ts-fsrs` throws an error when a review is earlier than the one before it. Any grade except `Again` counts as correct.
 
-- [ ] **Step 4: Run the tests and commit**
+- [x] **Step 4: Run the tests and commit**
 
 `npm test`. Expected: all pass.
 
@@ -457,7 +457,7 @@ git add -A && git commit -m "Calculate schedules from the review log"
   - `interface DayPlan { reviews: CardId[]; waiting: number; newWords: string[] }`
   - `planDay(words: readonly Word[], reviews: readonly Review[], now: Date, newPerDay = 8): DayPlan`; the caller passes only released words.
 
-- [ ] **Step 1: Write the failing tests** in `src/scheduler/plan-day.test.ts`
+- [x] **Step 1: Write the failing tests** in `src/scheduler/plan-day.test.ts`
 
 ```ts
 import { afterEach, beforeEach, expect, test } from 'vitest'
@@ -517,13 +517,13 @@ test('reviews of a word no longer in the word list are ignored', () => {
 })
 ```
 
-- [ ] **Step 2: Run them:** `npm test`. Expected: FAIL, `./day` cannot be found.
+- [x] **Step 2: Run them:** `npm test`. Expected: FAIL, `./day` cannot be found.
 
-- [ ] **Step 3: Implement both files**
+- [x] **Step 3: Implement both files**
 
 Move between days with `setDate`, not by adding 24 hours, so that clock changes in Germany work. Reviews are ordered most overdue first, then by card id. New words keep the order of the word list.
 
-- [ ] **Step 4: Run everything and commit**
+- [x] **Step 4: Run everything and commit**
 
 `npm test && npm run build`. Expected: 43 tests pass and the build succeeds.
 
@@ -531,6 +531,6 @@ Move between days with `setDate`, not by adding 24 hours, so that clock changes 
 git add -A && git commit -m "Plan each day's reviews and new words"
 ```
 
-- [ ] **Step 5: STOP. Report to Jalib**
+- [x] **Step 5: STOP. Report to Jalib**
 
 Say what works, how many words are still unchecked, and what he decided about the voice. The next plan covers the terminal interface.
