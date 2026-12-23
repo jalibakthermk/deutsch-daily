@@ -11,7 +11,7 @@
     "exampleEnglish": "The flat is small.",
     "level": "A1",
     "topic": "housing",
-    "checked": true,
+    "checked": true
   },
   {
     "id": "miete",
@@ -25,7 +25,7 @@
     "exampleEnglish": "The rent is high.",
     "level": "A1",
     "topic": "housing",
-    "checked": false
+    "checked": true
   },
   {
     "id": "schluessel",
@@ -39,7 +39,7 @@
     "exampleEnglish": "Where is the key?",
     "level": "A1",
     "topic": "housing",
-    "checked": false
+    "checked": true
   },
   {
     "id": "kueche",
@@ -53,7 +53,7 @@
     "exampleEnglish": "The kitchen is new.",
     "level": "A1",
     "topic": "housing",
-    "checked": false
+    "checked": true
   },
   {
     "id": "arbeit",
@@ -67,7 +67,7 @@
     "exampleEnglish": "Work starts at eight o'clock.",
     "level": "A1",
     "topic": "work",
-    "checked": false
+    "checked": true
   },
   {
     "id": "kollege",
@@ -81,7 +81,7 @@
     "exampleEnglish": "My colleague comes from Berlin.",
     "level": "A1",
     "topic": "work",
-    "checked": false
+    "checked": true
   },
   {
     "id": "besprechung",
@@ -95,7 +95,7 @@
     "exampleEnglish": "The meeting lasts one hour.",
     "level": "A2",
     "topic": "work",
-    "checked": false
+    "checked": true
   },
   {
     "id": "vertrag",
@@ -109,7 +109,7 @@
     "exampleEnglish": "I am signing the contract.",
     "level": "A2",
     "topic": "work",
-    "checked": false
+    "checked": true
   },
   {
     "id": "termin",
@@ -123,7 +123,7 @@
     "exampleEnglish": "I have an appointment tomorrow.",
     "level": "A1",
     "topic": "offices",
-    "checked": false
+    "checked": true
   },
   {
     "id": "formular",
@@ -137,7 +137,7 @@
     "exampleEnglish": "Please fill in the form.",
     "level": "A1",
     "topic": "offices",
-    "checked": false
+    "checked": true
   },
   {
     "id": "anmeldung",
@@ -151,7 +151,7 @@
     "exampleEnglish": "I need my passport for the registration.",
     "level": "A2",
     "topic": "offices",
-    "checked": false
+    "checked": true
   },
   {
     "id": "ausweis",
@@ -165,7 +165,7 @@
     "exampleEnglish": "Do you have your identity card with you?",
     "level": "A1",
     "topic": "offices",
-    "checked": false
+    "checked": true
   },
   {
     "id": "arzt",
@@ -179,7 +179,7 @@
     "exampleEnglish": "I am going to the doctor today.",
     "level": "A1",
     "topic": "health",
-    "checked": false
+    "checked": true
   },
   {
     "id": "apotheke",
@@ -193,7 +193,7 @@
     "exampleEnglish": "The pharmacy is closed.",
     "level": "A1",
     "topic": "health",
-    "checked": false
+    "checked": true
   },
   {
     "id": "rezept",
@@ -207,7 +207,7 @@
     "exampleEnglish": "I need a prescription.",
     "level": "A1",
     "topic": "health",
-    "checked": false
+    "checked": true
   },
   {
     "id": "bahnhof",
@@ -221,7 +221,7 @@
     "exampleEnglish": "How do I get to the train station?",
     "level": "A1",
     "topic": "travel",
-    "checked": false
+    "checked": true
   },
   {
     "id": "zug",
@@ -235,7 +235,7 @@
     "exampleEnglish": "The train is delayed.",
     "level": "A1",
     "topic": "travel",
-    "checked": false
+    "checked": true
   },
   {
     "id": "flughafen",
@@ -249,7 +249,7 @@
     "exampleEnglish": "The airport is far away.",
     "level": "A1",
     "topic": "travel",
-    "checked": false
+    "checked": true
   },
   {
     "id": "wetter",
@@ -263,7 +263,7 @@
     "exampleEnglish": "The weather is nice today.",
     "level": "A1",
     "topic": "small-talk",
-    "checked": false
+    "checked": true
   },
   {
     "id": "wochenende",
@@ -277,7 +277,7 @@
     "exampleEnglish": "What are you doing at the weekend?",
     "level": "A1",
     "topic": "small-talk",
-    "checked": false
+    "checked": true
   },
   {
     "id": "arbeiten",
@@ -289,7 +289,7 @@
     "exampleEnglish": "I work for a German company.",
     "level": "A1",
     "topic": "work",
-    "checked": false
+    "checked": true
   },
   {
     "id": "wohnen",
@@ -301,7 +301,7 @@
     "exampleEnglish": "I live in India.",
     "level": "A1",
     "topic": "housing",
-    "checked": false
+    "checked": true
   },
   {
     "id": "verstehen",
@@ -313,7 +313,7 @@
     "exampleEnglish": "I don't understand that.",
     "level": "A1",
     "topic": "small-talk",
-    "checked": false
+    "checked": true
   },
   {
     "id": "unterschreiben",
@@ -325,7 +325,7 @@
     "exampleEnglish": "Please sign here.",
     "level": "A1",
     "topic": "offices",
-    "checked": false
+    "checked": true
   },
   {
     "id": "umsteigen",
@@ -337,7 +337,7 @@
     "exampleEnglish": "You have to change in Cologne.",
     "level": "A2",
     "topic": "travel",
-    "checked": false
+    "checked": true
   },
   {
     "id": "einkaufen",
@@ -349,7 +349,7 @@
     "exampleEnglish": "I am going shopping today.",
     "level": "A1",
     "topic": "daily-life",
-    "checked": false
+    "checked": true
   },
   {
     "id": "kochen",
@@ -361,7 +361,7 @@
     "exampleEnglish": "We cook in the evening.",
     "level": "A1",
     "topic": "daily-life",
-    "checked": false
+    "checked": true
   },
   {
     "id": "muede",
@@ -373,7 +373,7 @@
     "exampleEnglish": "I am tired today.",
     "level": "A1",
     "topic": "daily-life",
-    "checked": false
+    "checked": true
   },
   {
     "id": "krank",
@@ -385,7 +385,7 @@
     "exampleEnglish": "I am ill.",
     "level": "A1",
     "topic": "health",
-    "checked": false
+    "checked": true
   },
   {
     "id": "wie-gehts",
@@ -399,6 +399,6 @@
     "exampleEnglish": "Hello Anna, how are you?",
     "level": "A1",
     "topic": "small-talk",
-    "checked": false
+    "checked": true
   }
 ]
