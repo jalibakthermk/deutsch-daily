@@ -1,1 +1,1 @@
-# German-trainer
+# deutsch-daily
