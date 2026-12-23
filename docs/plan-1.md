@@ -66,7 +66,7 @@ Each has a test in the task named.
   - `loadVoices(synth: SpeechSynthesis, timeoutMs = 2000): Promise<SpeechSynthesisVoice[]>`
   - `speak(text: string, voice: SpeechSynthesisVoice, rate = 1): void`
 
-- [ ] **Step 1: Set up the project**
+- [x] **Step 1: Set up the project**
 
 Run `node -v` and confirm it is 24 or newer. Then:
 
@@ -78,7 +78,7 @@ npm install -D vite vitest typescript @types/node
 
 Set `"type": "module"`, `"private": true`, `"engines": { "node": ">=24" }` and these scripts: `dev` = `vite`, `test` = `vitest run`, `build` = `tsc --noEmit && vite build`. In `tsconfig.json` turn on `strict`, `noUncheckedIndexedAccess`, `resolveJsonModule` and `skipLibCheck` (without it, the type files of `ts-fsrs` 6 fail to compile), with `moduleResolution: "bundler"`, `target: "es2022"`, `module: "esnext"`, the `dom` library, and `types: ["node", "vite/client"]`. In `vite.config.ts` set `base` to `/<repo name>/` (`/deutsch-daily/` unless the repo is named differently). Ignore `node_modules` and `dist`.
 
-- [ ] **Step 2: Write the failing tests** in `src/audio/speak.test.ts`
+- [x] **Step 2: Write the failing tests** in `src/audio/speak.test.ts`
 
 ```ts
 import { afterEach, expect, test, vi } from 'vitest'
@@ -114,23 +114,23 @@ test('gives up after 2 seconds with an empty list', async () => {
 })
 ```
 
-- [ ] **Step 3: Run them:** `npm test`. Expected: FAIL, `./speak` cannot be found.
+- [x] **Step 3: Run them:** `npm test`. Expected: FAIL, `./speak` cannot be found.
 
-- [ ] **Step 4: Implement `src/audio/speak.ts`**
+- [x] **Step 4: Implement `src/audio/speak.ts`**
 
 `loadVoices` checks `getVoices()` every 100 ms instead of relying on the `voiceschanged` event, which some browsers do not send. `speak` cancels anything still playing, then sets `lang` to `de-DE`, the voice and the rate.
 
-- [ ] **Step 5: Run them again:** `npm test`. Expected: 5 passed.
+- [x] **Step 5: Run them again:** `npm test`. Expected: 5 passed.
 
-- [ ] **Step 6: Build the page** in `index.html` and `src/audio-test.ts`
+- [x] **Step 6: Build the page** in `index.html` and `src/audio-test.ts`
 
 Dark background, monospace, at least 16 px. Show the name and language of the chosen voice, a "Slow" switch (rate 0.7), and one button for each of: `die Wohnung`, `das Brötchen`, `die Straße`, `zwölf`, `das Gespräch`. Speak only on a tap, because phones block sound that starts by itself. With no German voice, show: `No German voice found. Add German in your phone's text-to-speech settings, then reload.`
 
-- [ ] **Step 7: Add the deployment workflow**
+- [x] **Step 7: Add the deployment workflow**
 
 On push to `main`: `actions/checkout@v7`, `actions/setup-node@v7` with Node 24, `npm ci`, `npm test`, `npm run build`, `actions/upload-pages-artifact@v5` with `dist`, then a second job with `actions/deploy-pages@v5`. Permissions: `contents: read`, `pages: write`, `id-token: write`.
 
-- [ ] **Step 8: Check and commit**
+- [x] **Step 8: Check and commit**
 
 Run `npm test && npm run build`. Expected: tests pass and `dist/index.html` exists.
 
@@ -138,7 +138,7 @@ Run `npm test && npm run build`. Expected: tests pass and `dist/index.html` exis
 git add -A && git commit -m "Add audio test page and deployment"
 ```
 
-- [ ] **Step 9: STOP. Jalib tests the voice**
+- [x] **Step 9: STOP. Jalib tests the voice**
 
 Ask Jalib to set the repo's Settings > Pages > Source to "GitHub Actions", and to approve the push. After it deploys, he opens the page on his phone and answers:
 
