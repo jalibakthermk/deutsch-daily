@@ -324,7 +324,7 @@ Ask him to check article, plural and meaning for each word in Duden or DWDS and 
   - `interface TypedResult { correct: boolean; article: 'ok' | 'missing' | 'wrong' | 'n/a'; capitalReminder: boolean }`; `n/a` is for words that are not nouns.
   - `parseArticle(input: string): Article | null`; `null` means not an answer.
 
-- [ ] **Step 1: Write the failing tests** in `src/grading/grade.test.ts`
+- [x] **Step 1: Write the failing tests** in `src/grading/grade.test.ts`
 
 ```ts
 import { expect, test } from 'vitest'
@@ -369,13 +369,13 @@ test('article input: number, word, or not an answer', () => {
 })
 ```
 
-- [ ] **Step 2: Run them:** `npm test`. Expected: FAIL, `./grade` cannot be found.
+- [x] **Step 2: Run them:** `npm test`. Expected: FAIL, `./grade` cannot be found.
 
-- [ ] **Step 3: Implement `src/grading/grade.ts`**
+- [x] **Step 3: Implement `src/grading/grade.ts`**
 
 Clean both sides first: Unicode NFC, straight apostrophes, single spaces, no final punctuation. Then compare in lower case with `ä ö ü ß` turned into `ae oe ue ss` on both sides. Remove a leading article only for nouns.
 
-- [ ] **Step 4: Run the tests and commit**
+- [x] **Step 4: Run the tests and commit**
 
 `npm test`. Expected: all pass.
 
