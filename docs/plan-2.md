@@ -248,7 +248,7 @@ Commands, in this order:
 | `/stop` | End the session; answers are kept |
 | `/help` | List all commands |
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `src/app/commands.test.ts`:
 
@@ -418,9 +418,9 @@ test('inputs sent quickly are handled one after another', async () => {
 })
 ```
 
-- [ ] **Step 2: Run them:** `npm test`. Expected: FAIL, `./commands` and `./app` cannot be found.
+- [x] **Step 2: Run them:** `npm test`. Expected: FAIL, `./commands` and `./app` cannot be found.
 
-- [ ] **Step 3: Implement both files**
+- [x] **Step 3: Implement both files**
 
 - `submit` puts each input in a queue and handles one at a time.
 - Every non-blank input is printed first as an `echo` line.
@@ -428,7 +428,7 @@ test('inputs sent quickly are handled one after another', async () => {
 - Texts the tests do not fix: `Marked as hard.`, `Marked as easy.`, `There is no correct answer to change.`, `Type /start to begin.`, `Type 1, 2 or 3.`, `Stopped. Your answers are saved.`, `No session is running.`, `Nothing to play yet.`, `Unknown command: <text>. Type /help.`, `The article is <article>.`
 - If reviews remain after a session, the last line is `<n> reviews still waiting. Type /start to go on.`
 
-- [ ] **Step 4: Run the tests and commit**
+- [x] **Step 4: Run the tests and commit**
 
 ```bash
 git add -A && git commit -m "Add commands and session flow"
