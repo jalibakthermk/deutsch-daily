@@ -448,9 +448,9 @@ git add -A && git commit -m "Add commands and session flow"
 - Consumes: `App`, `Action`, `Line`, `matchCommands`; `loadVoices`, `pickGermanVoice`, `speak`; `releasedWords`.
 - Produces: `mountTerminal(root: HTMLElement, speak: ((text: string) => void) | null): Terminal`, where `interface Terminal { print(line: Line): void; connect(app: App): void }`.
 
-- [ ] **Step 1: Install** `npm install -D jsdom`
+- [x] **Step 1: Install** `npm install -D jsdom`
 
-- [ ] **Step 2: Write the failing tests** in `src/ui/terminal.test.ts`
+- [x] **Step 2: Write the failing tests** in `src/ui/terminal.test.ts`
 
 ```ts
 // @vitest-environment jsdom
@@ -546,9 +546,9 @@ test('lines with audio have a play button', () => {
 })
 ```
 
-- [ ] **Step 3: Run them:** `npm test`. Expected: FAIL, `./terminal` cannot be found.
+- [x] **Step 3: Run them:** `npm test`. Expected: FAIL, `./terminal` cannot be found.
 
-- [ ] **Step 4: Implement `src/ui/terminal.ts` and `src/style.css`**
+- [x] **Step 4: Implement `src/ui/terminal.ts` and `src/style.css`**
 
 - Layout from top to bottom: scrollback, command list, action buttons, umlaut buttons, input line. The scrollback has `role="log"` and `aria-live="polite"`.
 - Ignore taps on action buttons within 300 ms of the buttons changing.
@@ -557,15 +557,15 @@ test('lines with audio have a play button', () => {
 - On iPhone the keyboard covers the page instead of resizing it. Set the height of the main area from `visualViewport.height` and update it on the `resize` event.
 - Focus the input at the start on a laptop (`matchMedia('(pointer: fine)')`), not on a phone.
 
-- [ ] **Step 5: Implement `src/main.ts` and replace `index.html`**
+- [x] **Step 5: Implement `src/main.ts` and replace `index.html`**
 
 Find the voice, open the store, call `navigator.storage.persist()` where it exists, create the app with released words and `crypto.randomUUID()`, and connect it. On the first submit, call `speechSynthesis.speak` with an empty text directly in the event handler, because iPhones allow speech only after a tap or key press. If the store cannot be opened, print the error line `Progress cannot be saved in this browser, so practice is off.`
 
-- [ ] **Step 6: Check**
+- [x] **Step 6: Check**
 
 Run `npm test && npm run build`. Then run `npm run dev`, set the browser to 390 x 760, and confirm: a session works; the newest question stays fully visible; nothing scrolls sideways; dark and light are both readable; on a laptop everything works by keyboard; a reload keeps the progress.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "Add terminal interface"
