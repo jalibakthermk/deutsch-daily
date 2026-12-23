@@ -49,13 +49,13 @@ A terminal-style interface, inspired by command-line tools such as Claude Code: 
 
 > /start
 
-  [1/32] meaning
+  [32 left] meaning
   flat, apartment
 > Wohnung
   + Correct: die Wohnung, die Wohnungen
     Die Wohnung ist klein.
 
-  [2/32] article
+  [32 left] article
   ___ Tisch     1 der   2 die   3 das
 > 2
   x It is der Tisch. Added to mistakes.
@@ -72,6 +72,7 @@ A terminal-style interface, inspired by command-line tools such as Claude Code: 
 |---|---|
 | `/start` | Start or resume today's session |
 | `/play` | Play the audio again |
+| `/show` | Show the answer; counts as not known |
 | `/hard`, `/easy` | Change the grade of the last correct answer |
 | `/stop` | End the session; completed answers are kept |
 | `/tricky` | Show repeated mistakes by type, and practise them |
@@ -213,7 +214,7 @@ To change a grade with `/hard` or `/easy`, add a new entry with the same card an
 
 1. **Audio test:** a single page that plays 5 German words on Jalib's phone. Decide whether the voice is good enough.
 2. **Core:** content, grading, scheduling and tests, with 30 checked words.
-3. **Daily use:** terminal interface with `/start`, `/play`, `/stop` and `/help`, local storage, offline use, deployment. Start using it here.
+3. **Daily use:** terminal interface with `/start`, `/play`, `/show`, `/hard`, `/easy`, `/stop` and `/help`, local storage, offline use, deployment. Start using it here.
 4. **Tricky words,** the remaining commands except `/sync`, with export and import.
 5. **Gist sync.**
 6. **Full content:** grow to 300 checked words.
