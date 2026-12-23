@@ -605,7 +605,7 @@ Run `npm run build && npx vite preview` and open the page. Answer one question, 
 git add -A && git commit -m "Work offline and install on the home screen"
 ```
 
-- [ ] **Step 5: STOP. Jalib tries it on his phone**
+- [x] **Step 5: STOP. Jalib tries it on his phone**
 
 Open a pull request. After it is merged and published, Jalib:
 
